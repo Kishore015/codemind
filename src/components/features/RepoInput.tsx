@@ -40,10 +40,22 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
   const displayError = validationError || error;
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <div className="relative">
-          <Github className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+    <div className="w-full">
+      <form onSubmit={handleSubmit} className="relative group">
+        <div className={cn(
+          "relative flex items-center transition-all duration-300",
+          "rounded-2xl border bg-slate-900/50 backdrop-blur-xl p-1.5",
+          displayError 
+            ? "border-red-500/50 ring-4 ring-red-500/10" 
+            : "border-slate-700/50 focus-within:border-blue-500/50 focus-within:ring-4 focus-within:ring-blue-500/10 hover:border-slate-600"
+        )}>
+          <div className="flex items-center pl-4 pointer-events-none">
+            <Github className={cn(
+              "h-5 w-5 transition-colors duration-300",
+              displayError ? "text-red-400" : "text-slate-500 group-focus-within:text-blue-400"
+            )} />
+          </div>
+          
           <input
             type="text"
             value={url}
@@ -54,51 +66,48 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
             placeholder="https://github.com/owner/repo"
             disabled={isLoading}
             className={cn(
-              "w-full rounded-xl border bg-slate-900 py-4 pl-12 pr-36 text-slate-100",
-              "placeholder:text-slate-500 focus:outline-none focus:ring-2",
-              "disabled:opacity-50 disabled:cursor-not-allowed transition-all",
-              displayError
-                ? "border-red-500 focus:ring-red-500/40"
-                : "border-slate-700 focus:ring-blue-500/40 hover:border-slate-600",
+              "w-full bg-transparent py-3.5 px-4 text-slate-100 outline-none",
+              "placeholder:text-slate-600 text-lg font-medium",
+              "disabled:opacity-50 disabled:cursor-not-allowed"
             )}
           />
+          
           <button
             type="submit"
             disabled={isLoading || !url.trim()}
             className={cn(
-              "absolute right-2 top-1/2 -translate-y-1/2",
-              "flex items-center gap-2 rounded-lg px-4 py-2.5",
-              "bg-blue-600 hover:bg-blue-500 active:bg-blue-700",
-              "text-white text-sm font-semibold transition-all",
-              "disabled:opacity-50 disabled:cursor-not-allowed",
-              "focus:outline-none focus:ring-2 focus:ring-blue-500/40",
+              "flex items-center gap-2 rounded-xl px-6 py-3",
+              "bg-blue-600 text-white font-bold transition-all duration-300",
+              "hover:bg-blue-500 hover:scale-[1.02] active:scale-[0.98]",
+              "disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100",
+              "shadow-lg shadow-blue-500/20"
             )}
           >
             {isLoading ? (
               <>
                 <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                <span>Analyzing</span>
+                <span className="hidden sm:inline">Analyzing</span>
               </>
             ) : (
               <>
                 <Search className="h-4 w-4" />
-                <span>Analyze</span>
+                <span className="hidden sm:inline">Analyze</span>
               </>
             )}
           </button>
         </div>
 
         {displayError && (
-          <div className="flex items-center gap-2 text-sm text-red-400">
+          <div className="absolute -bottom-7 left-2 flex items-center gap-2 text-sm text-red-400 animate-in fade-in slide-in-from-top-1">
             <AlertCircle className="h-4 w-4 flex-shrink-0" />
-            <span>{displayError}</span>
+            <span className="font-medium">{displayError}</span>
           </div>
         )}
       </form>
 
       {/* Demo repos */}
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs text-slate-500">Try:</span>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Quick Try</span>
         {DEMO_REPOS.slice(0, 4).map((repo) => (
           <button
             key={repo}
@@ -107,7 +116,7 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
               setValidationError(null);
             }}
             disabled={isLoading}
-            className="rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-1 text-xs text-slate-400 transition-colors hover:border-slate-500 hover:text-slate-300 disabled:opacity-40"
+            className="rounded-full border border-slate-800 bg-slate-900/50 px-3.5 py-1.5 text-xs font-medium text-slate-400 transition-all hover:border-blue-500/30 hover:bg-blue-500/5 hover:text-blue-400 disabled:opacity-40"
           >
             {repo}
           </button>

@@ -2,38 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
+@plugin "@tailwindcss/typography";
+
 :root {
+  --background: 222 47% 4%;
+  --foreground: 213 31% 91%;
+  --muted: 215 25% 27%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 217 91% 60%;
+  --accent-foreground: 210 40% 98%;
+  --popover: 222 47% 7%;
+  --popover-foreground: 213 31% 91%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 224 76% 48%;
+  --radius: 0.75rem;
+
   color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#030711] text-slate-100 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: #0a0f1a;
-  color: #cbd5e1;
-  font-family: var(--font-inter), system-ui, sans-serif;
+/* Glassmorphism */
+.glass {
+  @apply bg-slate-950/40 backdrop-blur-md border border-slate-800/50 shadow-xl;
+}
+
+.glass-hover {
+  @apply hover:bg-slate-900/60 hover:border-slate-700/50 transition-all duration-300;
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px -5px rgba(59, 130, 246, 0.3);
+}
+
+.glow-blue-strong {
+  box-shadow: 0 0 30px -2px rgba(59, 130, 246, 0.4);
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0a0f1a;
+  @apply bg-transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #1e3a5f;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2d5a8e;
+  @apply bg-slate-800 border-4 border-solid border-[#030711] rounded-full hover:bg-slate-700;
 }
 
 /* Prose overrides */
 .prose-invert code::before,
 .prose-invert code::after {
   content: none;
+}
+
+.prose pre {
+  @apply glass border-slate-800/80 !important;
+}
+
+/* Background effects */
+.bg-grid {
+  background-image: linear-gradient(to right, #1e293b 1px, transparent 1px),
+    linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+}
+
+.bg-dot {
+  background-image: radial-gradient(#1e293b 1px, transparent 1px);
+  background-size: 24px 24px;
 }
