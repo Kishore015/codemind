@@ -6,6 +6,7 @@ import { RoleSelector } from "@/components/features/RoleSelector";
 import { AnalysisOutput } from "@/components/features/AnalysisOutput";
 import { LoadingSkeleton } from "@/components/ui/LoadingSkeleton";
 import { useAnalyze } from "@/hooks/useAnalyze";
+import { cn } from "@/lib/utils";
 import type { RoleId } from "@/types";
 
 export default function HomePage() {
@@ -16,7 +17,9 @@ export default function HomePage() {
   const handleUrlSubmit = useCallback(
     (url: string) => {
       setGithubUrl(url);
-      if (selectedRole) analyze(url, selectedRole);
+      if (selectedRole) {
+        analyze(url, selectedRole);
+      }
     },
     [selectedRole, analyze],
   );
@@ -24,10 +27,8 @@ export default function HomePage() {
   const handleRoleSelect = useCallback(
     (role: RoleId) => {
       setSelectedRole(role);
-      if (result && githubUrl) {
-        reset();
-        analyze(githubUrl, role);
-      } else if (githubUrl) {
+      if (githubUrl) {
+        if (result) reset();
         analyze(githubUrl, role);
       }
     },
@@ -39,10 +40,10 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen selection:bg-blue-500/30">
       {/* Dynamic Background */}
-      <div className="fixed inset-0 -z-10 bg-[#030711]">
+      <div className="fixed inset-0 -z-10 bg-[#030711] pointer-events-none">
         <div className="absolute inset-0 bg-grid opacity-[0.15]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#030711] via-transparent to-[#030711]/50" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full" />
       </div>
 
       <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-20">
@@ -76,10 +77,12 @@ export default function HomePage() {
           showOutput ? "max-w-4xl" : "max-w-3xl"
         )}>
           {/* Input Section */}
-          <section className="mb-12 relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/20 to-indigo-600/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000" />
+          <section className="mb-12 relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/20 to-indigo-600/20 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 pointer-events-none" />
             <RepoInput
+              value={githubUrl}
               onSubmit={handleUrlSubmit}
+              onChange={setGithubUrl}
               isLoading={isLoading}
               error={errorCode === "INVALID_URL" ? null : error}
             />

@@ -1,24 +1,31 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import { Search, Github, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DEMO_REPOS } from "@/config/constants";
 import { parseGithubUrl } from "@/lib/github";
 
 interface RepoInputProps {
+  value: string;
   onSubmit: (url: string) => void;
+  onChange: (url: string) => void;
   isLoading: boolean;
   error: string | null;
 }
 
-export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
-  const [url, setUrl] = useState("");
+export function RepoInput({ value, onSubmit, onChange, isLoading, error }: RepoInputProps) {
+  const [internalUrl, setInternalUrl] = useState(value);
   const [validationError, setValidationError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = url.trim();
+  // Sync internal state with external value (e.g., for resets)
+  useEffect(() => {
+    setInternalUrl(value);
+  }, [value]);
+
+  const handleSubmit = (e?: FormEvent) => {
+    e?.preventDefault();
+    const trimmed = internalUrl.trim();
 
     if (!trimmed) {
       setValidationError("Please enter a GitHub repository URL");
@@ -39,8 +46,25 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
 
   const displayError = validationError || error;
 
+  const handleUrlChange = (newUrl: string) => {
+    setInternalUrl(newUrl);
+    setValidationError(null);
+    onChange(newUrl);
+  };
+
+  const handleQuickTry = (repo: string) => {
+    const fullUrl = `https://github.com/${repo}`;
+    setInternalUrl(fullUrl);
+    setValidationError(null);
+    onChange(fullUrl);
+    
+    // Auto-submit if a role is already selected? 
+    // We'll let the parent decide, but we trigger onSubmit here to make it feel instant
+    onSubmit(fullUrl);
+  };
+
   return (
-    <div className="w-full">
+    <div className="w-full relative z-10">
       <form onSubmit={handleSubmit} className="relative group">
         <div className={cn(
           "relative flex items-center transition-all duration-300",
@@ -58,11 +82,8 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
           
           <input
             type="text"
-            value={url}
-            onChange={(e) => {
-              setUrl(e.target.value);
-              setValidationError(null);
-            }}
+            value={internalUrl}
+            onChange={(e) => handleUrlChange(e.target.value)}
             placeholder="https://github.com/owner/repo"
             disabled={isLoading}
             className={cn(
@@ -74,7 +95,7 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
           
           <button
             type="submit"
-            disabled={isLoading || !url.trim()}
+            disabled={isLoading || !internalUrl.trim()}
             className={cn(
               "flex items-center gap-2 rounded-xl px-6 py-3",
               "bg-blue-600 text-white font-bold transition-all duration-300",
@@ -111,10 +132,7 @@ export function RepoInput({ onSubmit, isLoading, error }: RepoInputProps) {
         {DEMO_REPOS.slice(0, 4).map((repo) => (
           <button
             key={repo}
-            onClick={() => {
-              setUrl(`https://github.com/${repo}`);
-              setValidationError(null);
-            }}
+            onClick={() => handleQuickTry(repo)}
             disabled={isLoading}
             className="rounded-full border border-slate-800 bg-slate-900/50 px-3.5 py-1.5 text-xs font-medium text-slate-400 transition-all hover:border-blue-500/30 hover:bg-blue-500/5 hover:text-blue-400 disabled:opacity-40"
           >

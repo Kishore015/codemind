@@ -90,12 +90,14 @@ function SectionCard({
 }
 
 export function AnalysisOutput({ result }: AnalysisOutputProps) {
+  const refId = useState(() => Math.random().toString(36).substring(7).toUpperCase())[0];
+
   return (
     <div className="w-full space-y-8 pb-20">
       {/* Quick facts bar */}
       {result.quickFacts?.length > 0 && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          {result.quickFacts.map((fact, i) => (
+          {result.quickFacts.map((fact) => (
             <div
               key={fact.label}
               className="group relative overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-900/40 p-5 backdrop-blur-sm transition-all hover:bg-slate-800/60"
@@ -129,7 +131,7 @@ export function AnalysisOutput({ result }: AnalysisOutputProps) {
           <CopyButton text={result.summary} />
         </div>
         <p className="relative text-lg text-slate-200 leading-relaxed font-medium italic">
-          "{result.summary}"
+          &ldquo;{result.summary}&rdquo;
         </p>
       </div>
 
@@ -166,7 +168,7 @@ export function AnalysisOutput({ result }: AnalysisOutputProps) {
       <div className="pt-8 text-center">
         <div className="inline-flex items-center gap-3 rounded-full border border-slate-800/50 bg-slate-900/50 px-6 py-2.5">
            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-600">
-             Analysis Ref ID: <span className="text-slate-500">{Math.random().toString(36).substring(7).toUpperCase()}</span>
+             Analysis Ref ID: <span className="text-slate-500">{refId}</span>
            </p>
            <div className="h-3 w-px bg-slate-800" />
            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-600">

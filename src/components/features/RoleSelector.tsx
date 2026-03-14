@@ -20,7 +20,7 @@ export function RoleSelector({
       <div className="mb-8 flex flex-col items-center gap-2">
         <h3 className="text-lg font-bold text-white tracking-tight">Choose Your Perspective</h3>
         <p className="text-sm text-slate-500 font-medium">
-          We'll tailor the analysis to your specific needs
+          We&apos;ll tailor the analysis to your specific needs
         </p>
       </div>
       
