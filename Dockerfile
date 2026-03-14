@@ -8,8 +8,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ARG GEMINI_API_KEY
+ENV GEMINI_API_KEY=$GEMINI_API_KEY
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV GEMINI_API_KEY=placeholder_replaced_at_runtime
 RUN npm run build
 
 FROM node:20-alpine AS runner
