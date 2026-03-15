@@ -1,10 +1,10 @@
 export const GITHUB_RAW_BASE = "https://raw.githubusercontent.com";
 export const GITHUB_API_BASE = "https://api.github.com";
 
-export const MAX_FILE_CHARS = 2500;
-export const MAX_FILES_TO_FETCH = 6;
-export const MAX_TREE_FILES = 250;
-export const MAX_CONTEXT_CHARS = 48_000; // ~12k tokens
+export const MAX_FILE_CHARS = 3500;
+export const MAX_FILES_TO_FETCH = 15;
+export const MAX_TREE_FILES = 800;
+export const MAX_CONTEXT_CHARS = 120_000; // ~30k tokens for Gemini 2.5 Flash
 
 export const PRIORITY_FILENAMES = [
   "README.md",

@@ -102,12 +102,8 @@ export async function fetchRepoMeta(
   }
 
   const sizeKB = (data.size as number) || 0;
-  if (sizeKB > 100_000) {
-    throw new GithubError(
-      "REPO_TOO_LARGE",
-      `Repository is ${Math.round(sizeKB / 1024)}MB — too large to analyze. Try a smaller repo.`,
-    );
-  }
+  // Size limit removed to support very large repositories.
+  // The system relies on selective fetching and context truncation instead.
 
   return {
     owner,
